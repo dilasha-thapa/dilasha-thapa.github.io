@@ -190,7 +190,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   <div class="two">
    <div>
     <h3>Acoustic Actuation Parameter Selection</h3>
-    <p>I first used a separate particle-tracking rig, a camera over a small acrylic tank, to measure how voltage moved the particles. That set the printer's operating point at 60 kHz and 4 Vpp.</p>
+    <p>Using a separate particle-tracking setup and ImageJ, I evaluated particle motion under different excitation conditions. The experiments established 60 kHz and 4 Vpp as a baseline for effective mixing and thermal stability.</p>
     <figure><img class="pic" src="tracking-rig.jpg" width="1600" height="917" alt="Render of the particle-tracking rig: a USB microscope camera above a small acrylic tank, with signal generator and amplifier"><figcaption>Particle-tracking setup used to measure filler movement under acoustic excitation.</figcaption></figure>
    </div>
    <div>
@@ -206,15 +206,15 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   <div class="two">
    <div>
     <h3>Thermal Management of Acoustic Actuation</h3>
-    <p>Running the ring continuously heated and warped the PET film. Switching to intermittent, on–off actuation kept the streaming effective while limiting the temperature rise.</p>
+    <p>Continuous acoustic actuation caused heating and deformation of the PET film. Intermittent actuation was introduced to limit temperature rise while maintaining effective resin mixing.</p>
    </div>
    <div>
     <h3>Synchronization with the DLP Printing Cycle</h3>
-    <p>Particles keep moving for a moment after the ring switches off, and curing moving resin causes failed prints. So each layer follows a fixed cycle.</p>
+    <p>Residual resin motion after acoustic actuation can interfere with layer formation. The synchronization protocol therefore incorporates a settling interval before each exposure.</p>
     <div class="steps">
      <div><b>Cure · 15 s</b><span>UV exposes the layer</span></div>
      <div class="on"><b>Lift and refill · 16 s</b><span>platform rises, resin flows back, ring mixes</span></div>
-     <div><b>Wait · 6 s</b><span>ring off so the flow dies down before the next exposure</span></div>
+     <div><b>Wait · 6 s</b><span>Acoustic actuation stops to allow residual flow to subside</span></div>
     </div>
    </div>
   </div>
@@ -327,33 +327,33 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 <section id="current" class="band">
  <div class="wrap">
   <h2>Current Research: Acoustic-Assisted Fabrication of Lattice Structures</h2>
-  <p class="lede">March 2026 – present. Building on the initial study, I am investigating how acoustic frequency, voltage, and mixing duration influence streaming behavior. I am also exploring how filler geometry and lattice architecture affect printability and mechanical performance. This work contributes to a first-author journal manuscript in preparation.</p>
+  <p class="lede">March 2026 – present. Building on the initial study, my current research investigates how acoustic frequency, voltage, and mixing duration influence streaming behavior within individual and multi-stage cycles. I am also extending this approach to filler-reinforced lattice structures to understand how filler geometry, acoustic mixing parameters, and lattice architecture influence printability and mechanical performance. This work contributes to a first-author journal manuscript in preparation.</p>
   <div class="track">
    <div class="done">
-    <span class="tag">Done</span>
-    <h3>Calibrating the filled resin</h3>
-    <p>Measured how cure depth changes with exposure time at different filler loadings.</p>
+    <span class="tag">Completed</span>
+    <h3>Resin Curing Characterization</h3>
+    <p>Characterized the relationship between exposure time and cure depth at different filler loadings to establish suitable printing parameters.</p>
    </div>
    <div class="done">
-    <span class="tag">Done</span>
-    <h3>Measuring settling over a long print</h3>
-    <p>Sampled the resin every few minutes through a long print to see how quickly the filler settles.</p>
+    <span class="tag">Completed</span>
+    <h3>Filler Sedimentation Analysis</h3>
+    <p>Evaluated filler sedimentation through periodic resin sampling to understand how filler distribution changes over extended printing durations.</p>
    </div>
    <div class="done">
-    <span class="tag">Done</span>
-    <h3>Finding the printable limits</h3>
-    <p>Shrank the honeycomb's strut thickness and cell size step by step until prints failed or the hexagons lost their shape, then set the design at the smallest size that printed cleanly.</p>
+    <span class="tag">Completed</span>
+    <h3>Lattice Printability and Geometric Limits</h3>
+    <p>Systematically varied honeycomb strut thickness and cell size to identify the minimum printable dimensions while maintaining geometric integrity.</p>
    </div>
    <div class="now">
     <span class="tag">In progress</span>
-    <h3>Printing and testing lattices</h3>
-    <p>Printing honeycomb lattices with and without streaming across mixing time, filler loading and layer thickness, followed by microscopy and compression testing.</p>
+    <h3>Lattice Fabrication and Characterization</h3>
+    <p>Investigating the effects of acoustic mixing duration, filler loading, and layer thickness on lattice fabrication, with microscopy and compression testing to evaluate material uniformity and mechanical performance.</p>
    </div>
   </div>
   <div class="hard">
    <h3>Future Research Directions</h3>
    <ul>
-    <li>Testing 1D halloysite nanotubes, 2D nanoclay and short glass fibers to see how filler shape changes the way streaming disperses it.</li>
+    <li>Evaluating the influence of filler geometry on acoustic dispersion using halloysite nanotubes, nanoclay, and short glass fibers.</li>
     <li>Investigating higher filler loadings and the effects of viscosity, agglomeration, and opacity on mixing and particle tracking.</li>
     <li>SEM of filler distribution through printed lattices, with and without streaming.</li>
    </ul>
@@ -405,7 +405,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
     <div><b>5 miles</b><span>Race distance</span></div>
     <div><b>55.5 V</b><span>Maximum system voltage</span></div>
     <div><b>5 seconds</b><span>Emergency stop</span></div>
-    <div><b>6 inches</b><span>Minimum clearance above waterline</span></div>
+    <div><b>6 inches</b><span>Minimum down-flooding clearance</span></div>
    </div>
    <div class="boat-flow" aria-label="Proposed propulsion-system architecture">
     <h4>Boat Drivetrain</h4>
@@ -421,7 +421,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
    <div class="boat-details">
     <section>
      <h4>Motor and Drivetrain</h4>
-     <p>MATLAB-based drivetrain analysis supported selection of a 3:1 speed-increasing reverted gear train, targeting an increase from approximately 2,000 rpm at the motor to 6,000 rpm at the jet pump. A custom 11-gauge steel motor mount was developed and refined through Machine Shop consultations to address structural support and drivetrain alignment. Fabrication and dynamic validation remain in progress.</p>
+     <p>MATLAB-based drivetrain analysis supported selection of a 3:1 speed-increasing reverted gear train, targeting an increase from approximately 2,000 rpm at the motor to 6,000 rpm at the jet pump. A custom 11-gauge steel motor mount was developed and refined through Machine Shop consultations to address structural support and drivetrain alignment. Fabrication and dynamic validation are planned for the next phase.</p>
     </section>
     <section>
      <h4>Cooling and Electrical</h4>
@@ -442,7 +442,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
      <p>Thermal buildup at the motor controller during initial testing highlighted the need to evaluate heat dissipation under sustained operation. A 20-minute instrumented cooling test is planned to characterize temperature response and determine whether additional thermal management is required. The preliminary loaded-weight estimate of 1,713 N also presents a potential risk to the six-inch down-flooding clearance requirement, making weight optimization and flotation testing priorities for the next phase.</p>
     </section>
    </div>
-   <p class="boat-credit"><strong>My contributions:</strong> Electrical and control system development, including Curtis controller wiring, propulsion and kill-switch bench testing, and controller temperature monitoring. I also developed the project cost model and budget analysis, coordinated deliverable submissions, and led poster development.</p>
+   <p class="boat-credit"><strong>My contributions:</strong> I was responsible for the electrical and control system, including Curtis controller wiring, propulsion and kill-switch bench testing, and controller temperature monitoring. I also developed the project cost model and budget analysis, coordinated deliverable submissions, and led poster development.</p>
   </article>
   <div class="list">
    <article>
