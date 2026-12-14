@@ -58,8 +58,8 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
   <div>
    <h1>Dilasha Thapa</h1>
    <p class="role">Mechanical engineering · Additive manufacturing · Experimental R&amp;D</p>
-   <p>I am a mechanical engineering student at the University at Buffalo conducting experimental research in composite vat photopolymerization. My work focuses on integrating acoustic streaming into DLP additive manufacturing to mitigate filler sedimentation and improve material uniformity.</p>
-   <p>My research combines experimental apparatus development, process optimization, and material characterization. My current work extends acoustic-assisted fabrication to lattice architectures and additional filler morphologies.</p>
+   <p>I am a mechanical engineering student at the University at Buffalo. My research focuses on active process control in additive manufacturing, particularly the integration of acoustic streaming into composite resin 3D printing to improve filler distribution and mechanical reliability.</p>
+   <p>My work combines experimental setup development, process optimization, and material characterization to understand how printing conditions influence material properties. I am currently extending this research to lattice structures and different filler materials.</p>
    <p class="meta">B.S. Mechanical Engineering, Minor in Manufacturing · University at Buffalo · May 2027 · GPA 3.95/4.0</p>
    <div class="btns">
     <a href="#research">Explore my research</a>
@@ -154,12 +154,9 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   <div class="grid">
    <div class="story">
     <h3>Research Motivation</h3>
-    <p>Density differences between reinforcing particles and the photopolymer resin can drive sedimentation during vat photopolymerization. The resulting concentration gradients contribute to spatial variations in microstructure and direction-dependent mechanical response, particularly during extended fabrication.</p>
-    <p>The objective was to maintain filler suspension throughout fabrication without compromising photopolymerization or layer formation.</p>
+    <p>Filler sedimentation is a fundamental challenge in composite DLP printing that limits the mechanical reliability of printed structures. This effect becomes more pronounced with increasing print height, filler loading, and print duration, leading to nonuniform filler distribution and anisotropic mechanical behavior.</p><p>My research investigates the integration of acoustic streaming (AS) as an active, in-situ process control strategy to address this challenge. The approach uses high-frequency acoustic waves to induce controlled mixing within the resin vat, maintaining filler suspension throughout printing.</p>
     <figure><img class="pic" src="settling.png" width="1400" height="706" alt="Diagram of a resin vat: without acoustic streaming the particles settle to the bottom; with it, circulating flow keeps them evenly distributed"><figcaption>Schematic comparison of filler sedimentation without acoustic streaming (AS) and particle suspension with AS-driven circulation.</figcaption></figure>
-    <h3>Acoustic Module Design and Printer Integration</h3>
-    <p>I designed a ring-shaped piezoelectric (PZT) acoustic module and integrated it into an Elegoo Mars 4 DLP printer. The ring drives acoustic streaming in the resin: a steady circulating flow that keeps particles moving.</p>
-    <p>That took a custom PLA resin vat with an 18.5 × 18.5 mm opening in its floor, sealed with 127 µm PET film, the PZT ring mounted beneath the film, and a recalibrated Z-axis and refocused projector. I also wrote a Python control script that synchronizes the ring with the print cycle. The resin is mixed while the platform lifts and the vat refills, then left to settle before the next layer is exposed.</p>
+    <h3>Acoustic Module Development and Integration</h3><p>To implement this approach, I developed an acoustic module using a ring-shaped piezoelectric transducer and integrated it into a commercial DLP printer. Working alongside a graduate researcher, I developed a custom resin vat with an 18.5 × 18.5 mm opening sealed with 127 µm PET film, and established a synchronization protocol to coordinate acoustic streaming with the printer's exposure and build plate movement sequence.</p><p>Through iterative testing, I refined the experimental configuration to balance effective resin mixing, thermal stability, and print quality.</p>
    </div>
    <div>
     <figure><img class="pic" src="lab-photo.jpg" width="2000" height="1122" alt="Photo of the modified Elegoo DLP printer in the lab, wired to a signal generator and amplifier"><figcaption>Experimental DLP printing setup with the modified printer, signal generator, and amplifier.</figcaption></figure>
@@ -197,8 +194,8 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
     <figure><img class="pic" src="tracking-rig.jpg" width="1600" height="917" alt="Render of the particle-tracking rig: a USB microscope camera above a small acrylic tank, with signal generator and amplifier"><figcaption>Particle-tracking setup used to measure filler movement under acoustic excitation.</figcaption></figure>
    </div>
    <div>
-    <h3>Transducer Coupling and Flow Optimization</h3>
-    <p>The ring is taped to the PET film, and where the tape goes changes the flow. Taping one side gave a straight, measurable flow, ideal for tracking but poor for mixing. Taping all four sides gave multidirectional flow that mixed the whole vat, so that version went into the printer.</p>
+    <h3>Transducer Coupling and Resin Flow</h3>
+    <p>Different tape configurations were tested to evaluate their effect on resin flow. Attaching the PZT ring on one side produced directional flow suitable for particle tracking, while attaching it on four sides generated multidirectional flow better suited for mixing the resin.</p>
     <div class="rings">
      <figure><img class="pic" src="ring-one.jpg" width="900" height="523" alt="Render of the PZT ring taped to the film on one side"><figcaption>PZT ring attached on one side</figcaption></figure>
      <figure><img class="pic" src="ring-two.jpg" width="900" height="523" alt="Render of the PZT ring taped to the film on two sides"><figcaption>PZT ring attached on two sides</figcaption></figure>
@@ -330,7 +327,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 <section id="current" class="band">
  <div class="wrap">
   <h2>Current Research: Acoustic-Assisted Fabrication of Lattice Structures</h2>
-  <p class="lede">March 2026 – present. The first study used one spherical filler on simple solid parts. Lightweight lattices are harder: thin struts, small holes and more ways for a print to fail. This work feeds a first-author journal manuscript in preparation, so results stay unpublished for now.</p>
+  <p class="lede">March 2026 – present. Building on the initial study, I am investigating how acoustic frequency, voltage, and mixing duration influence streaming behavior. I am also exploring how filler geometry and lattice architecture affect printability and mechanical performance. This work contributes to a first-author journal manuscript in preparation.</p>
   <div class="track">
    <div class="done">
     <span class="tag">Done</span>
@@ -354,10 +351,10 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
    </div>
   </div>
   <div class="hard">
-   <h3>What comes next</h3>
+   <h3>Future Research Directions</h3>
    <ul>
     <li>Testing 1D halloysite nanotubes, 2D nanoclay and short glass fibers to see how filler shape changes the way streaming disperses it.</li>
-    <li>Pushing to higher filler loadings, where viscosity, agglomeration and opacity make mixing and particle tracking harder.</li>
+    <li>Investigating higher filler loadings and the effects of viscosity, agglomeration, and opacity on mixing and particle tracking.</li>
     <li>SEM of filler distribution through printed lattices, with and without streaming.</li>
    </ul>
   </div>
