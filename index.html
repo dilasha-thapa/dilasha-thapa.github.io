@@ -58,8 +58,8 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
   <div>
    <h1>Dilasha Thapa</h1>
    <p class="role">Mechanical engineering · Additive manufacturing · Experimental R&amp;D</p>
-   <p>I'm a mechanical engineering student at the University at Buffalo, working on making composite resin 3D printing more consistent and reliable. I designed a piezoelectric mixing system and built it into a DLP printer so filler particles stop settling while a part prints.</p>
-   <p>I like the hands-on side of research: building the setup, finding out why something isn't working, and using the results to fix the process. Right now I'm taking the method to lattice structures and new filler materials.</p>
+   <p>I am a mechanical engineering student at the University at Buffalo conducting experimental research in composite vat photopolymerization. My work focuses on integrating acoustic streaming into DLP additive manufacturing to mitigate filler sedimentation and improve material uniformity.</p>
+   <p>My research combines experimental apparatus development, process optimization, and material characterization. My current work extends acoustic-assisted fabrication to lattice architectures and additional filler morphologies.</p>
    <p class="meta">B.S. Mechanical Engineering, Minor in Manufacturing · University at Buffalo · May 2027 · GPA 3.95/4.0</p>
    <div class="btns">
     <a href="#research">Explore my research</a>
@@ -149,15 +149,15 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 </style>
 <section id="research" class="band">
  <div class="wrap">
-  <h2>Acoustic-assisted mixing for composite resin 3D printing</h2>
+  <h2>Acoustic Streaming for In-Situ Filler Dispersion in DLP Additive Manufacturing</h2>
   <p class="lede">March 2025 – March 2026 · Advanced Manufacturing Lab, University at Buffalo · Co-first author: M. G. Shaik · Advisor: Prof. Ketki M. Lichade</p>
   <div class="grid">
    <div class="story">
-    <h3>The problem</h3>
-    <p>Filler particles are denser than the liquid resin, so in composite resin printing they slowly sink to the bottom of the vat while a part prints. The first layers come out filler-rich and the last ones filler-poor, and the part ends up stronger in one direction than another. The longer the print, the worse it gets.</p>
-    <p>I wanted to keep the filler suspended for the whole print without disturbing the layer-by-layer curing.</p>
+    <h3>Research Motivation</h3>
+    <p>Density differences between reinforcing particles and the photopolymer resin can drive sedimentation during vat photopolymerization. The resulting concentration gradients contribute to spatial variations in microstructure and direction-dependent mechanical response, particularly during extended fabrication.</p>
+    <p>The objective was to maintain filler suspension throughout fabrication without compromising photopolymerization or layer formation.</p>
     <figure><img class="pic" src="settling.png" width="1400" height="706" alt="Diagram of a resin vat: without acoustic streaming the particles settle to the bottom; with it, circulating flow keeps them evenly distributed"><figcaption>Schematic comparison of filler sedimentation without acoustic streaming (AS) and particle suspension with AS-driven circulation.</figcaption></figure>
-    <h3>What I built</h3>
+    <h3>Acoustic Module Design and Printer Integration</h3>
     <p>I designed a ring-shaped piezoelectric (PZT) acoustic module and integrated it into an Elegoo Mars 4 DLP printer. The ring drives acoustic streaming in the resin: a steady circulating flow that keeps particles moving.</p>
     <p>That took a custom PLA resin vat with an 18.5 × 18.5 mm opening in its floor, sealed with 127 µm PET film, the PZT ring mounted beneath the film, and a recalibrated Z-axis and refocused projector. I also wrote a Python control script that synchronizes the ring with the print cycle. The resin is mixed while the platform lifts and the vat refills, then left to settle before the next layer is exposed.</p>
    </div>
@@ -188,16 +188,16 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 </style>
 <section class="lessons band" aria-labelledby="lessonsh">
  <div class="wrap">
-  <h2 id="lessonsh">What the experiments taught me</h2>
-  <p class="lede">Getting it to work took more than attaching a transducer to a printer. Each design choice came from a test.</p>
+  <h2 id="lessonsh">Experimental Development and Process Optimization</h2>
+  <p class="lede">The acoustic mixing system was developed through experimental characterization of particle transport, transducer coupling, thermal behavior, and synchronization with the DLP printing cycle.</p>
   <div class="two">
    <div>
-    <h3>Finding the operating point</h3>
+    <h3>Acoustic Actuation Parameter Selection</h3>
     <p>I first used a separate particle-tracking rig, a camera over a small acrylic tank, to measure how voltage moved the particles. That set the printer's operating point at 60 kHz and 4 Vpp.</p>
     <figure><img class="pic" src="tracking-rig.jpg" width="1600" height="917" alt="Render of the particle-tracking rig: a USB microscope camera above a small acrylic tank, with signal generator and amplifier"><figcaption>Particle-tracking setup used to measure filler movement under acoustic excitation.</figcaption></figure>
    </div>
    <div>
-    <h3>Changing how the ring was coupled</h3>
+    <h3>Transducer Coupling and Flow Optimization</h3>
     <p>The ring is taped to the PET film, and where the tape goes changes the flow. Taping one side gave a straight, measurable flow, ideal for tracking but poor for mixing. Taping all four sides gave multidirectional flow that mixed the whole vat, so that version went into the printer.</p>
     <div class="rings">
      <figure><img class="pic" src="ring-one.jpg" width="900" height="523" alt="Render of the PZT ring taped to the film on one side"><figcaption>PZT ring attached on one side</figcaption></figure>
@@ -208,11 +208,11 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   </div>
   <div class="two">
    <div>
-    <h3>Keeping the film from overheating</h3>
+    <h3>Thermal Management of Acoustic Actuation</h3>
     <p>Running the ring continuously heated and warped the PET film. Switching to intermittent, on–off actuation kept the streaming effective while limiting the temperature rise.</p>
    </div>
    <div>
-    <h3>Timing the mixing to each layer</h3>
+    <h3>Synchronization with the DLP Printing Cycle</h3>
     <p>Particles keep moving for a moment after the ring switches off, and curing moving resin causes failed prints. So each layer follows a fixed cycle.</p>
     <div class="steps">
      <div><b>Cure · 15 s</b><span>UV exposes the layer</span></div>
@@ -244,8 +244,8 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 </style>
 <section class="proof band" aria-labelledby="proofh">
  <div class="wrap">
-  <h2 id="proofh">How I proved it worked</h2>
-  <p class="lede">I tested it three ways: watching the particles move, looking inside the printed parts, and loading them until they failed.</p>
+  <h2 id="proofh">Experimental Validation and Material Characterization</h2>
+  <p class="lede">The effectiveness of acoustic streaming was evaluated through quantitative particle tracking, optical and scanning electron microscopy, and compression testing of printed composite specimens.</p>
 
   <div class="two">
    <figure>
@@ -266,12 +266,12 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 
   <div class="two">
    <figure>
-    <h3>Even color through the part</h3>
+    <h3>Macroscopic Filler Distribution</h3>
     <img class="pic" src="cubes.jpg" width="1600" height="855" alt="Two printed composite cubes, without and with acoustic streaming">
     <figcaption>Comparison of 100 µm-layer composite cubes printed without and with AS. More uniform color with AS indicates reduced filler sedimentation.</figcaption>
    </figure>
    <figure>
-    <h3>Cleaner layers under the SEM</h3>
+    <h3>Microstructural Characterization by SEM</h3>
     <div class="quad">
      <span></span><span class="h">Top layers</span><span class="h">Bottom layers</span>
      <span class="r">Without AS</span><img src="sem-without-top.jpg" width="847" height="496" alt="SEM image of top layers without acoustic streaming"><img src="sem-without-bottom.jpg" width="856" height="496" alt="SEM image of bottom layers without acoustic streaming, with many voids at the interfaces">
@@ -282,7 +282,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   </div>
 
   <figure style="margin-top:40px">
-   <h3>The same on a complex shape</h3>
+   <h3>Validation on Complex Geometries</h3>
    <div class="pair">
     <img class="pic" src="pawn-without.jpg" width="1600" height="783" alt="Chess pawn printed without acoustic streaming, with close-ups of its top and bottom">
     <img class="pic" src="pawn-with.jpg" width="1600" height="786" alt="Chess pawn printed with acoustic streaming, with close-ups of its top and bottom">
@@ -293,7 +293,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   <div class="two">
    <div>
     <h3>Compression test, 200 µm layers</h3>
-    <p style="margin:0;max-width:62ch">Without mixing, Z carried about twice the load of X, because settled filler made a stiff base and weak, polymer-rich upper layers. With mixing that gradient is gone: X gains 42%, Z loses its artificially reinforced base, and the Z/X ratio drops from 1.99 to 0.69.</p>
+    <p style="margin:0;max-width:62ch">At a layer thickness of 200 µm, acoustic streaming increased the maximum compressive load in the X direction by approximately 42%, while the Z/X load ratio decreased from 1.99 to 0.69. These results demonstrate a substantial change in directional mechanical response associated with improved filler dispersion.</p>
     <div class="bars" aria-label="Maximum compressive load in pounds">
      <div class="bar"><span>Without, Z</span><i style="width:100%"><em>2,003 lb</em></i></div>
      <div class="bar"><span>Without, X</span><i style="width:50.2%"><em>1,006 lb</em></i></div>
@@ -329,7 +329,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
 </style>
 <section id="current" class="band">
  <div class="wrap">
-  <h2>Now: taking acoustic mixing to lattice structures</h2>
+  <h2>Current Research: Acoustic-Assisted Fabrication of Lattice Structures</h2>
   <p class="lede">March 2026 – present. The first study used one spherical filler on simple solid parts. Lightweight lattices are harder: thin struts, small holes and more ways for a print to fail. This work feeds a first-author journal manuscript in preparation, so results stay unpublished for now.</p>
   <div class="track">
    <div class="done">
@@ -445,7 +445,7 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
      <p>Thermal buildup at the motor controller during initial testing highlighted the need to evaluate heat dissipation under sustained operation. A 20-minute instrumented cooling test is planned to characterize temperature response and determine whether additional thermal management is required. The preliminary loaded-weight estimate of 1,713 N also presents a potential risk to the six-inch down-flooding clearance requirement, making weight optimization and flotation testing priorities for the next phase.</p>
     </section>
    </div>
-   <p class="boat-credit"><strong>My contributions:</strong> Electrical and control-system planning, cost estimation and bill-of-materials tracking, technical documentation and design-review coordination, and bench testing of the motor, controller, and emergency-shutdown system.</p>
+   <p class="boat-credit"><strong>My contributions:</strong> Electrical and control system development, including Curtis controller wiring, propulsion and kill-switch bench testing, and controller temperature monitoring. I also developed the project cost model and budget analysis, coordinated deliverable submissions, and led poster development.</p>
   </article>
   <div class="list">
    <article>
@@ -515,9 +515,9 @@ figcaption{font-size:14px;color:var(--soft);margin-top:8px}
   </ol>
   <div class="skills">
    <div><h3>CAD and simulation</h3><p>SolidWorks, Fusion 360, AutoCAD, ANSYS, MATLAB/Simulink, CoppeliaSim</p></div>
-   <div><h3>Making things</h3><p>SLA/DLP and FDM printing, printer modification, carbon fiber layup, hot-wire CNC, prototyping</p></div>
+   <div><h3>Manufacturing and Prototyping</h3><p>SLA/DLP and FDM printing, printer modification, carbon fiber layup, hot-wire CNC, prototyping</p></div>
    <div><h3>Testing</h3><p>Compression testing, SEM, optical microscopy, particle tracking, ImageJ, Minitab</p></div>
-   <div><h3>Code and electronics</h3><p>Python, Arduino C/C++, sensors, data acquisition, PZT actuation with signal generator and amplifier</p></div>
+   <div><h3>Programming and Instrumentation</h3><p>Python, Arduino C/C++, sensors, data acquisition, PZT actuation with signal generator and amplifier</p></div>
   </div>
  </div>
 </section>
